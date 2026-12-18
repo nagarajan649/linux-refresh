@@ -31,3 +31,10 @@ or you can map the same 80 container port other local ports (docker run -d -p 80
 8.to remove the running container use (docker rm "container name") for force remove use (docker rm -f "container name")
 9.to list the available images use docker images
 
+Session 2 (local host folder mapping with read-only and read-write permission)
+1.new container created with localhost directory mapped with container directory using "docker run -d -p 8080:80 --name web -v "localhost dir path:container/path:ro nginx"
+2.the container created with RO(read-only)permission the container can read the file but can do any modify 
+3.to create container with RW(read-write) permission just run the command without RO "docker run -d -p 8080:80 --name web -v /path/to/vm/dir:/path/to/container/dir nginx"
+4.after creating with RW permission the container can able to modify files such as logs,databases
+5.if your create files in container i.e in local dir the file will be created in root user permissions due to the container will be running in root shell
+
