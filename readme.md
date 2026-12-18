@@ -15,3 +15,19 @@ troubleshooted steps
 from 755 to 700 which dosen't allow the index.html to read and display the content
 5.after restoring the permission now the web page working fine
 
+Day 2 Docker
+Session 1
+
+1.learened installed docker using command (apt install docker.io -y)
+docker listing commmand to check active containers is (docker ps) and to list all stat containers use (docker ps -a)
+2.whenever you execute docker run command it checks first in the local any requested image is present and if not it will the imag from docker hub
+3.learned to portmapping for web server docker image using the cmd(docker run --d -p 8080:80 --name nginx web) and 
+if you want to youe the same webserver for differnt use you need to chnage the name and ports of the container (docker run -d -p 8081:81 --name nginx web2)
+or you can map the same 80 container port other local ports (docker run -d -p 8081:80 --name nginx web2)
+4, if you want to chage the port inside the container use sed -i command to change the port in the webserver config page i.e (sed -i /80/81g /etc/nginx/nginx.conf)
+5. to see the logs of the specfic container use (docker logs "container id")
+6.to enter into the running container as root user use(docker exec -it web bash) for temp purpose
+7.to stop the running container use (docker "container name" stop)
+8.to remove the running container use (docker rm "container name") for force remove use (docker rm -f "container name")
+9.to list the available images use docker images
+
