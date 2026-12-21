@@ -38,12 +38,3 @@ Session 2 (local host folder mapping with read-only and read-write permission)
 4.after creating with RW permission the container can able to modify files such as logs,databases
 5.if your create files in container i.e in local dir the file will be created in root user permissions due to the container will be running in root shell
 
-Session 3 (Mapping local html file and config file to the containers file)
-1.creating a container and mapping the local index file and config file with ro permission so that so that container file reads the content edited and reflect in the output
-
-      docker run -d -p 8080:80 --name (any container name) -v /local/html/file/path:/container/html/file/path:ro -v /local/configfile/path:/container/config/file/path:ro nginx
-
-2.docker ps && docker ps -a
-
-3.curl localhost:8080
-
